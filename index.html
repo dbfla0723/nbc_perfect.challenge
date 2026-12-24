@@ -1,49 +1,496 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-@@ -348,18 +347,6 @@
-font-weight: 900;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스페셜 리워드 챌린지 | 패스트캠퍼스 | 매일배움</title>
 
-    .choice-label {
-      display: inline-block;
-      margin-left: 5px;
-      padding: 3px 8px;
-      border-radius: 5px;
-      background: #f8e9b9;
-      color: #765d18;
-      font-size: 11px;
-      font-weight: 800;
-      vertical-align: 2px;
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #123f35;
+      --green-dark: #0b3028;
+      --green-light: #eaf2ee;
+      --yellow: #f5d77b;
+      --text: #202a26;
+      --muted: #69756f;
+      --white: #ffffff;
+      --bg: #f5f7f5;
     }
 
-.step2-notice {
-margin-top: 16px;
-padding: 15px 17px;
-@@ -370,6 +357,10 @@
-line-height: 1.8;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--white);
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(15, 50, 40, 0.07);
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: var(--white);
+      border-bottom: 1px solid #edf0ed;
+    }
+
+    .brand-name {
+      color: var(--green);
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -1.2px;
+    }
+
+    .header-label {
+      color: #718078;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      padding: 66px 40px 58px;
+      color: var(--white);
+      text-align: center;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(245, 215, 123, 0.20), transparent 24%),
+        radial-gradient(circle at 88% 82%, rgba(255, 255, 255, 0.10), transparent 26%),
+        linear-gradient(135deg, #174b3e 0%, #0b3028 100%);
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 260px;
+      height: 260px;
+      top: -130px;
+      right: -80px;
+    }
+
+    .hero::after {
+      width: 180px;
+      height: 180px;
+      bottom: -100px;
+      left: -50px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 7px 16px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(226, 239, 231, 0.48);
+      border-radius: 30px;
+      background: rgba(226, 239, 231, 0.10);
+      color: #e4eee8;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 16px;
+      font-size: clamp(34px, 7vw, 52px);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--yellow);
+    }
+
+    .hero-description {
+      position: relative;
+      z-index: 1;
+      color: rgba(255,255,255,0.82);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* REWARD SUMMARY */
+    .summary {
+      padding: 36px 40px;
+      background: linear-gradient(180deg, #fff9e9 0%, #fffdf7 100%);
+      border-bottom: 1px solid #f3e8c8;
+    }
+
+    .summary-title {
+      margin-bottom: 22px;
+      color: var(--green);
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .summary-item {
+      padding: 18px 10px 20px;
+      border: 1px solid #eee2c3;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%);
+      box-shadow: 0 5px 16px rgba(115, 86, 25, 0.07);
+      text-align: center;
+    }
+
+    .summary-icon {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 25px;
+      line-height: 1.2;
+    }
+
+    .summary-step {
+      display: block;
+      margin-bottom: 7px;
+      color: #82968a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .summary-reward {
+      color: var(--green);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    /* 상단 리워드 클릭 기능 */
+    .summary-trigger {
+      width: 100%;
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: all 0.2s ease;
+    }
+
+    .summary-trigger:hover {
+      border-color: #d4ad4c;
+      box-shadow: 0 8px 20px rgba(115, 86, 25, 0.13);
+      transform: translateY(-3px);
+    }
+
+    .summary-trigger:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    /* 선택된 리워드 */
+    .summary-trigger.active {
+      border: 2px solid #c99d32;
+      background: linear-gradient(180deg, #fff4cf 0%, #fffaf0 100%);
+      box-shadow: 0 7px 20px rgba(174, 128, 27, 0.16);
+    }
+
+    /* 선택된 참여 방법 카드 */
+    .step-card.active {
+      border: 2px solid var(--green);
+      background: #fbfdfb;
+      box-shadow: 0 4px 16px rgba(18, 63, 53, 0.08);
+    }
+
+    /* CONTENT */
+    .content {
+      padding: 48px 40px 56px;
+    }
+
+    .section-heading {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 8px;
+      color: var(--green);
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* STEP CARD */
+    .step-card {
+      scroll-margin-top: 20px;
+      margin-bottom: 22px;
+      padding: 28px;
+      border: 1px solid #e3eae5;
+      border-radius: 18px;
+      background: var(--white);
+      transition: border 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 76px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 30px;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .step-condition {
+      color: #87928c;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .step-card h3 {
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+    }
+
+    .step-description {
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .reward-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid #f0e1b8;
+      background: linear-gradient(100deg, #fff8e5 0%, #fffdf7 100%);
+    }
+
+    .reward-icon {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid #f0dfae;
+      border-radius: 13px;
+      background: #fff0c2;
+      font-size: 25px;
+    }
+
+    .reward-label {
+      display: block;
+      margin-bottom: 3px;
+      color: #829087;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .reward-name {
+      color: var(--green);
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .step2-notice {
+      margin-top: 16px;
+      padding: 15px 17px;
+      border-radius: 10px;
+      background: #f8f5eb;
+      color: #776638;
+      font-size: 13px;
+      line-height: 1.8;
+    }
 
     .step2-notice strong {
       font-weight: 800;
     }
 
-/* STEP 3 */
-.step3-restriction {
-margin-bottom: 16px;
-@@ -484,7 +475,7 @@
-margin-bottom: 5px;
-}
+    /* STEP 3 */
+    .step3-restriction {
+      margin-bottom: 16px;
+      padding: 12px 15px;
+      border-radius: 9px;
+      background: #fff6df;
+      color: #82651d;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+    }
 
-    /* FOOTER */
+    /* STEP 3 이벤트 링크 및 리워드 안내 */
+    .event-notice {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border: 1px solid #dce8df;
+      border-radius: 10px;
+      background: #f1f6f2;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    /* GUIDE */
+    .guide {
+      margin-top: 38px;
+      padding: 28px;
+      border: 1px solid #f1df9b;
+      border-radius: 16px;
+      background: #fff5cc;
+      text-align: center;
+    }
+
+    .guide-icon {
+      margin-bottom: 8px;
+      font-size: 34px;
+      line-height: 1.2;
+    }
+
+    .guide-label {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 11px;
+      border: 1px solid #ead28c;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.62);
+      color: #92701e;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .guide h3 {
+      margin-bottom: 8px;
+      color: var(--green);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .guide p {
+      margin-bottom: 18px;
+      color: #68776e;
+      font-size: 13px;
+    }
+
+    .guide-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 24px;
+      border: 1px solid #b58a25;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #fffdf7 0%, #fff6d9 100%);
+      color: #765817;
+      font-size: 14px;
+      font-weight: 800;
+      transition: all 0.2s;
+    }
+
+    .guide-button:hover {
+      border-color: #9c741b;
+      background: #9c741b;
+      color: var(--white);
+    }
+
+    /* NOTICE */
+    .notice {
+      padding: 32px 40px;
+      background: #f7f8f6;
+    }
+
+    .notice h3 {
+      margin-bottom: 14px;
+      color: #48564e;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .notice ul {
+      padding-left: 18px;
+      color: #778078;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .notice li {
+      padding-left: 3px;
+      margin-bottom: 5px;
+    }
+
     /* FOOTER (이벤트 푸터) */
-.footer {
-padding: 24px 20px;
-background: var(--green-dark);
-@@ -501,6 +492,48 @@
-font-weight: 900;
-}
+    .footer {
+      padding: 24px 20px;
+      background: var(--green-dark);
+      color: rgba(255,255,255,0.65);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .footer strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 900;
+    }
 
     /* COMPANY FOOTER (회사 정보 푸터) */
     .company-footer {
@@ -87,68 +534,277 @@ font-weight: 900;
       color: #9aa0a6;
     }
 
-/* MOBILE */
-@media (max-width: 600px) {
-.header {
-@@ -574,6 +607,11 @@
-.notice {
-padding: 28px 22px;
-}
+    /* MOBILE */
+    @media (max-width: 600px) {
+      .header {
+        padding: 18px 22px;
+      }
+
+      .brand-name {
+        font-size: 19px;
+      }
+
+      .header-label {
+        font-size: 10px;
+      }
+
+      .hero {
+        padding: 54px 22px 48px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .summary {
+        padding: 28px 18px;
+      }
+
+      .summary-grid {
+        gap: 7px;
+      }
+
+      .summary-item {
+        padding: 16px 5px;
+      }
+
+      .summary-reward {
+        font-size: 13px;
+      }
+
+      .content {
+        padding: 40px 18px 46px;
+      }
+
+      .section-heading h2 {
+        font-size: 23px;
+      }
+
+      .step-card {
+        padding: 22px 18px;
+      }
+
+      .step-card h3 {
+        font-size: 20px;
+      }
+
+      .step-top {
+        align-items: flex-start;
+      }
+
+      .step-condition {
+        text-align: right;
+      }
+
+      .reward-box {
+        padding: 15px;
+      }
+
+      .guide {
+        padding: 25px 18px;
+      }
+
+      .notice {
+        padding: 28px 22px;
+      }
 
       .company-footer {
         padding: 26px 22px 30px;
         font-size: 11px;
       }
-}
+    }
 
-@media (max-width: 360px) {
-@@ -630,7 +668,7 @@ <h2 class="summary-title">미션 달성하고 받을 수 있는 리워드</h2>
-data-target="step-2" aria-controls="step-2" aria-pressed="false">
-<span class="summary-icon" aria-hidden="true">🎁</span>
-<span class="summary-step">STEP 02</span>
-          <span class="summary-reward">치킨 또는<br>편의점 상품권</span>
+    @media (max-width: 360px) {
+      .brand-name {
+        font-size: 17px;
+      }
+
+      .summary-reward {
+        font-size: 12px;
+      }
+
+      .step-card {
+        padding: 19px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand-name">매일배움 | 패스트캠퍼스</div>
+      <div class="header-label">SPECIAL REWARD EVENT</div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-tag">🎁 SPECIAL REWARD CHALLENGE</div>
+      <h1>
+        도전할수록 커지는<br>
+        <span>스페셜 리워드!</span>
+      </h1>
+      <p class="hero-description">
+        강의 수강부터 시험, 후기 작성까지!<br>
+        단계별 미션을 달성하고 특별한 리워드를 받아보세요.
+      </p>
+    </section>
+
+    <!-- REWARD SUMMARY -->
+    <section class="summary">
+      <h2 class="summary-title">미션 달성하고 받을 수 있는 리워드</h2>
+
+      <div class="summary-grid">
+        <button type="button" class="summary-item summary-trigger"
+                data-target="step-1" aria-controls="step-1" aria-pressed="false">
+          <span class="summary-icon" aria-hidden="true">📚</span>
+          <span class="summary-step">STEP 01</span>
+          <span class="summary-reward">6개월<br>복습권</span>
+        </button>
+
+        <button type="button" class="summary-item summary-trigger"
+                data-target="step-2" aria-controls="step-2" aria-pressed="false">
+          <span class="summary-icon" aria-hidden="true">🎁</span>
+          <span class="summary-step">STEP 02</span>
           <span class="summary-reward">편의점<br>상품권</span>
-</button>
+        </button>
 
-<button type="button" class="summary-item summary-trigger"
-@@ -689,15 +727,12 @@ <h3>첫 응시 시험 100점 달성하기</h3>
-<div class="reward-icon">🎁</div>
-<div>
-<span class="reward-label">STEP 2 REWARD</span>
-            <div class="reward-name">
-              치킨 또는 편의점 상품권
-              <span class="choice-label">택 1</span>
-            </div>
+        <button type="button" class="summary-item summary-trigger"
+                data-target="step-3" aria-controls="step-3" aria-pressed="false">
+          <span class="summary-icon" aria-hidden="true">☕</span>
+          <span class="summary-step">STEP 03</span>
+          <span class="summary-reward">커피<br>기프티콘</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- EVENT CONTENT -->
+    <section class="content">
+
+      <div class="section-heading">
+        <h2>참여 방법을 확인하세요!</h2>
+        <p>각 단계의 미션과 리워드 지급 조건을 확인해 주세요.</p>
+      </div>
+
+      <!-- STEP 1 -->
+      <article class="step-card" id="step-1">
+        <div class="step-top">
+          <span class="step-number">STEP 01</span>
+          <span class="step-condition">강의 수강 미션</span>
+        </div>
+
+        <h3>진도율 100% 달성하기</h3>
+        <p class="step-description">
+          수강 중인 훈련과정의 진도율을 100%까지 달성해 주세요.
+          강의를 끝까지 수강하면 첫 번째 미션 완료!
+        </p>
+
+        <div class="reward-box">
+          <div class="reward-icon">📚</div>
+          <div>
+            <span class="reward-label">STEP 1 REWARD</span>
+            <div class="reward-name">6개월 복습권</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 2 -->
+      <article class="step-card" id="step-2">
+        <div class="step-top">
+          <span class="step-number">STEP 02</span>
+          <span class="step-condition">시험 및 평가 미션</span>
+        </div>
+
+        <h3>첫 응시 시험 100점 달성하기</h3>
+        <p class="step-description">
+          첫 응시 시험에서 100점을 달성하고,
+          시험·과제 환산점수 60점 이상을 충족해 주세요.
+        </p>
+
+        <div class="reward-box">
+          <div class="reward-icon">🎁</div>
+          <div>
+            <span class="reward-label">STEP 2 REWARD</span>
             <div class="reward-name">편의점 상품권</div>
-</div>
-</div>
+          </div>
+        </div>
 
-<div class="step2-notice">
-          ※ 시험 재응시 후 100점을 달성한 경우에는 리워드 지급 대상에 포함되지 않습니다.<br>
+        <div class="step2-notice">
           <strong>※ 시험 재응시 후 100점을 달성한 경우에는 리워드 지급 대상에 포함되지 않습니다.</strong><br>
-※ 종강일 전까지 수료를 달성해주세요!
-</div>
-</article>
-@@ -757,20 +792,45 @@ <h3>꼭 확인해 주세요!</h3>
-<ul>
-<li>STEP 2 시험 100점은 첫 응시 결과를 기준으로 인정됩니다.</li>
-<li><strong>시험 재응시를 통해 100점을 달성한 경우에는 STEP 2 리워드 지급 대상에 포함되지 않습니다.</strong></li>
-        <li>STEP 2 는 조건 달성시, 두 리워드 중 선택하신 리워드 한 가지만 제공됩니다.</li>
-<li>STEP 3 이벤트는 수료자에 한하여 참여 기회가 주어집니다.</li>
-<li>STEP 3는 훈련 종료 후 고용24 칭찬후기를 작성하고 구글폼 인증을 제출해야 합니다.</li>
-        <li>리워드는 지급 조건 충족 여부 확인 후, 종강 이후 한 달 내로 제공됩니다.</li>
+          ※ 종강일 전까지 수료를 달성해주세요!
+        </div>
+      </article>
+
+      <!-- STEP 3 -->
+      <article class="step-card" id="step-3">
+        <div class="step-top">
+          <span class="step-number">STEP 03</span>
+          <span class="step-condition">후기 작성 미션</span>
+        </div>
+
+        <h3>고용24 칭찬후기 작성하기</h3>
+        <p class="step-description">
+          훈련 종료 후 고용24에 칭찬후기를 작성하고,
+          구글폼을 통해 작성 인증을 제출해 주세요.
+        </p>
+
+        <div class="reward-box">
+          <div class="reward-icon">☕</div>
+          <div>
+            <span class="reward-label">STEP 3 REWARD</span>
+            <div class="reward-name">커피 기프티콘</div>
+          </div>
+        </div>
+
+        <div class="event-notice">
+          이벤트 링크 안내 및 리워드 지급은 대상자에 한하여,<br>
+          종강일 이후 별도 안내될 예정입니다.
+        </div>
+      </article>
+
+      <!-- STUDY GUIDE -->
+      <section class="guide">
+        <div class="guide-icon" aria-hidden="true">📚</div>
+        <span class="guide-label">STUDY GUIDE</span>
+        <h3>시험 준비가 막막하다면?</h3>
+        <p>
+          시험 대비 보조자료집을 확인하고<br>
+          미션 달성을 위한 준비를 시작해 보세요!
+        </p>
+
+        <a
+          href="https://nbc-exam-study-guide.vercel.app/"
+          class="guide-button"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          보조자료집 확인하기 →
+        </a>
+      </section>
+
+    </section>
+
+    <!-- NOTICE -->
+    <section class="notice">
+      <h3>꼭 확인해 주세요!</h3>
+      <ul>
+        <li>STEP 2 시험 100점은 첫 응시 결과를 기준으로 인정됩니다.</li>
+        <li><strong>시험 재응시를 통해 100점을 달성한 경우에는 STEP 2 리워드 지급 대상에 포함되지 않습니다.</strong></li>
+        <li>STEP 3 이벤트는 수료자에 한하여 참여 기회가 주어집니다.</li>
+        <li>STEP 3는 훈련 종료 후 고용24 칭찬후기를 작성하고 구글폼 인증을 제출해야 합니다.</li>
         <li>이벤트 조건을 달성하신 분께는 리워드 대상자로 선정되었다는 안내 메시지가 별도로 발송됩니다.</li>
         <li>리워드는 대상자 선정일로부터 최대 한 달 이내에 제공됩니다.</li>
-<li>리워드는 내부 사정에 따라 다른 상품으로 교체될 수 있습니다.</li>
-</ul>
-</section>
+        <li>리워드는 내부 사정에 따라 다른 상품으로 교체될 수 있습니다.</li>
+      </ul>
+    </section>
 
-    <!-- FOOTER -->
     <!-- FOOTER (이벤트) -->
-<footer class="footer">
-<strong>패스트캠퍼스 스페셜 리워드 챌린지</strong>
-오늘의 학습이 특별한 혜택으로 이어지도록!
-</footer>
+    <footer class="footer">
+      <strong>패스트캠퍼스 스페셜 리워드 챌린지</strong>
+      오늘의 학습이 특별한 혜택으로 이어지도록!
+    </footer>
 
     <!-- COMPANY FOOTER (회사 정보) -->
     <footer class="company-footer">
@@ -175,6 +831,44 @@ data-target="step-2" aria-controls="step-2" aria-pressed="false">
       <div class="copyright">Copyright ⓒ2026 Fastcampus. All rights reserved.</div>
     </footer>
 
-</main>
+  </main>
 
-<script>
+  <script>
+    const rewardButtons = document.querySelectorAll('.summary-trigger');
+    const stepCards = document.querySelectorAll('.step-card');
+
+    rewardButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const targetId = button.dataset.target;
+
+        // 모든 선택 상태 초기화
+        rewardButtons.forEach(item => {
+          item.classList.remove('active');
+          item.setAttribute('aria-pressed', 'false');
+        });
+
+        stepCards.forEach(card => {
+          card.classList.remove('active');
+        });
+
+        // 클릭한 리워드 강조
+        button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
+
+        // 해당 참여 방법 카드 강조
+        const targetCard = document.getElementById(targetId);
+
+        if (targetCard) {
+          targetCard.classList.add('active');
+
+          // 선택한 STEP 영역으로 부드럽게 이동
+          targetCard.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
